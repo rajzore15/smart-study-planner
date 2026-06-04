@@ -1,35 +1,39 @@
-let taskList = document.getElementById("taskList");
+const taskList = document.getElementById("taskList");
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
 
-// Load saved tasks
 window.onload = function () {
     taskList.innerHTML = localStorage.getItem("tasks") || "";
     updateProgress();
 };
 
 function addTask() {
-    let taskInput = document.getElementById("taskInput");
-    let dateInput = document.getElementById("dateInput");
+    const taskInput = document.getElementById("taskInput");
+    const dateInput = document.getElementById("dateInput");
 
-    let taskText = taskInput.value;
-    let date = dateInput.value;
+    const taskText = taskInput.value.trim();
+    const date = dateInput.value;
 
-    if (taskText === "") {
-        alert("Enter task!");
+    if (!taskText) {
+        alert("Please enter a study task.");
         return;
     }
 
-    let li = document.createElement("li");
+    const taskDate = date ? formatDate(date) : "No deadline";
 
+    const li = document.createElement("li");
     li.innerHTML = `
-        <span>${taskText} (${date})</span>
         <div>
-            <button onclick="completeTask(this)">✔</button>
-            <button class="deleteBtn" onclick="deleteTask(this)">❌</button>
+            <span>${taskText}</span>
+            <span class="task-meta">${taskDate}</span>
+        </div>
+        <div class="task-actions">
+            <button class="completeBtn" onclick="completeTask(this)" title="Mark complete">✔</button>
+            <button class="deleteBtn" onclick="deleteTask(this)" title="Remove task">❌</button>
         </div>
     `;
 
     taskList.appendChild(li);
-
     saveData();
     updateProgress();
 
@@ -37,36 +41,38 @@ function addTask() {
     dateInput.value = "";
 }
 
-// Mark complete
-function completeTask(btn) {
-    let li = btn.parentElement.parentElement;
+function completeTask(button) {
+    const li = button.closest("li");
     li.classList.toggle("completed");
-
     saveData();
     updateProgress();
 }
 
-// Delete task
-function deleteTask(btn) {
-    let li = btn.parentElement.parentElement;
+function deleteTask(button) {
+    const li = button.closest("li");
     li.remove();
-
     saveData();
     updateProgress();
 }
 
-// Save to local storage
 function saveData() {
     localStorage.setItem("tasks", taskList.innerHTML);
 }
 
-// Progress calculation
 function updateProgress() {
-    let tasks = document.querySelectorAll("li");
-    let completed = document.querySelectorAll(".completed");
+    const tasks = document.querySelectorAll("#taskList li");
+    const completed = document.querySelectorAll("#taskList li.completed");
+    const percent = tasks.length === 0 ? 0 : Math.round((completed.length / tasks.length) * 100);
 
-    let percent = tasks.length === 0 ? 0 : (completed.length / tasks.length) * 100;
+    progressText.textContent = `${percent}%`;
+    progressFill.style.width = `${percent}%`;
+}
 
-    document.getElementById("progressText").innerText =
-        "Progress: " + Math.round(percent) + "%";
+function formatDate(dateString) {
+    const date = new Date(dateString + "T00:00:00");
+    return new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+    }).format(date);
 }

@@ -1,21 +1,46 @@
-<html>
-    <head>
-        <title>Smart Study Planner </title>
-        <link rel="stylesheet" type="text/css" href="style.css">
-        
-    </head>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
 <body>
-    <h1>Smart Study Planner</h1>
-    <div class ="container">
-        <input type="text"  id="taskInput" placeholder="enter study task ">
-        <input type="date" id="dateInput">
-        <button onclick="addTask()"> Add Task</button>
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Plan smarter. Study better.</p>
+                <h1>Smart Study Planner</h1>
+                <p class="hero-text">Add your tasks, set deadlines, and track progress with a clean, focused interface.</p>
+            </div>
+            <div class="hero-visual"></div>
+        </header>
 
+        <section class="card task-card">
+            <div class="task-form">
+                <input type="text" id="taskInput" placeholder="Enter study task">
+                <input type="date" id="dateInput">
+                <button onclick="addTask()">Add Task</button>
+            </div>
+
+            <div class="progress-panel">
+                <div class="progress-header">
+                    <h2>Today&apos;s progress</h2>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card list-card">
+            <h2 class="section-title">Study Tasks</h2>
+            <ul id="taskList"></ul>
+        </section>
     </div>
-   
-    <ul id="taskList"></ul>
-    <h3 id="progressText">Progress: 0%</h3>
+
     <script src="script.js"></script>
 </body>
 </html>
